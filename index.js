@@ -21,7 +21,7 @@ export function CodeEditor() {
       oneDark,
       myTheme,
     ],
-    parent: document.body
+    parent: document.getElementById("clipboard_code_editor")
   })
   return gl_view;
 }

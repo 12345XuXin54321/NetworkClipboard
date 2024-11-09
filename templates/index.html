@@ -11,14 +11,35 @@
   <link href="{{ url_for('static', filename='bootstrap.min.css') }}" rel="stylesheet" crossorigin="anonymous">
 
   <body>
-    <button type="button" class="btn btn-dark" name="button_send" name="button_send"
-      onclick="ClipUI.SendClip()">发送剪切板</button>
-    <button type="button" class="btn btn-dark" name="button_sync" name="button_sync"
-      onclick="ClipUI.GetClip()">同步剪切板</button>
+    <main style="display: flex;">
+      <div style="width: 50px;">
+        <ul class="nav nav-pills flex-column">
+          <li>
+            <a href="/clip" class="nav-link text-white {% if tab_name == 'ClipPage' %} active {% endif %}">
+              剪切板
+            </a>
+          </li>
+          <li>
+            <a href="/file" class="nav-link text-white {% if tab_name == 'FilePage' %} active {% endif %}">
+              文件
+            </a>
+          </li>
+        </ul>
+      </div>
 
-    <script type="text/javascript">
-      ClipUI.CodeEditor();
-    </script>
+      {% if tab_name == 'ClipPage' %}
+      <div id="clipboard_code_editor" style="width: calc(100vw - 50px - 10px);">
+        <button type="button" class="btn btn-dark" name="button_send" name="button_send"
+          onclick="ClipUI.SendClip()">发送剪切板</button>
+        <button type="button" class="btn btn-dark" name="button_sync" name="button_sync"
+          onclick="ClipUI.GetClip()">同步剪切板</button>
+        <script type="text/javascript">
+          ClipUI.CodeEditor();
+        </script>
+      </div>
+      {% else %}
+      {% endif %}
+    </main>
   </body>
 
 </html>
