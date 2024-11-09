@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, render_template, request, send_file, redirect, url_for
 from markupsafe import escape
+import io
 
 app = Flask(__name__)
 
@@ -28,6 +29,26 @@ def send_clip_api():
 def get_clip_api():
     global gl_clipboard
     return jsonify({'data' : gl_clipboard})
+
+gl_file = None
+gl_file_name = None
+
+@app.route('/file', methods=['POST'])
+def send_file_api():
+    global gl_file
+    global gl_file_name
+    file = request.files['file']
+    gl_file_name = file.filename
+    gl_file = file.read()
+
+    print(type(gl_file))
+    return jsonify({'status' : 'OK'})
+
+@app.route('/get_file')
+def get_file_api():
+    global gl_file
+    bytes_io = io.BytesIO(gl_file)
+    return send_file(bytes_io, download_name=gl_file_name)
 
 
 if __name__ == '__main__':
