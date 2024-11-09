@@ -4,7 +4,7 @@ import { oneDark } from '@codemirror/theme-one-dark';
 
 let gl_view = null
 
-export function CodeEditor() {
+export function CodeEditor(parent_id) {
   if (gl_view != null) {
     return gl_view;
   }
@@ -21,7 +21,7 @@ export function CodeEditor() {
       oneDark,
       myTheme,
     ],
-    parent: document.getElementById("clipboard_code_editor")
+    parent: document.getElementById(parent_id)
   })
   return gl_view;
 }
