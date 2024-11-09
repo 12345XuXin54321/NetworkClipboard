@@ -42,7 +42,7 @@ def send_file_api():
     gl_file = file.read()
 
     print(type(gl_file))
-    return jsonify({'status' : 'OK'})
+    return redirect(url_for('file_page'))
 
 @app.route('/get_file')
 def get_file_api():
