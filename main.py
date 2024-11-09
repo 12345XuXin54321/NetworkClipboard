@@ -5,6 +5,8 @@ import io
 app = Flask(__name__)
 
 gl_clipboard = ""
+gl_file = None
+gl_file_name = ''
 
 @app.route("/")
 def index_page():
@@ -16,7 +18,7 @@ def clip_page():
 
 @app.route("/file")
 def file_page():
-    return render_template('index.html', tab_name='FilePage')
+    return render_template('index.html', tab_name='FilePage', upload_file_name=gl_file_name)
 
 @app.route('/send_clip', methods=['POST'])
 def send_clip_api():
@@ -29,9 +31,6 @@ def send_clip_api():
 def get_clip_api():
     global gl_clipboard
     return jsonify({'data' : gl_clipboard})
-
-gl_file = None
-gl_file_name = None
 
 @app.route('/file', methods=['POST'])
 def send_file_api():
@@ -47,6 +46,8 @@ def send_file_api():
 @app.route('/get_file')
 def get_file_api():
     global gl_file
+    if (gl_file == None):
+        return redirect(url_for('file_page'))
     bytes_io = io.BytesIO(gl_file)
     return send_file(bytes_io, download_name=gl_file_name)
 
