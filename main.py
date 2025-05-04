@@ -1,10 +1,17 @@
 from flask import Flask, jsonify, render_template, request, send_file, redirect, url_for
 from markupsafe import escape
 import io
+import time
 
 app = Flask(__name__)
 
-gl_clipboard = ""
+class ClipBoard:
+    def __init__(self):
+        self.data = ""
+        self.recent_changes_ip = ""
+        self.recent_changes_time = ""
+
+gl_clipboard = ClipBoard()
 gl_file = None
 gl_file_name = ''
 
@@ -24,13 +31,20 @@ def file_page():
 def send_clip_api():
     global gl_clipboard
     # print(request.json)
-    gl_clipboard = request.json['data']
+    gl_clipboard.recent_changes_ip = request.remote_addr
+    gl_clipboard.recent_changes_time = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
+
+    gl_clipboard.data = request.json['data']
     return jsonify({'status' : 'OK'})
 
 @app.route('/get_clip', methods=['POST'])
 def get_clip_api():
     global gl_clipboard
-    return jsonify({'data' : gl_clipboard})
+    return jsonify({
+        'data' : gl_clipboard.data,
+        'ip' : gl_clipboard.recent_changes_ip,
+        'time' : gl_clipboard.recent_changes_time
+    })
 
 @app.route('/file', methods=['POST'])
 def send_file_api():

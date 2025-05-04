@@ -34,6 +34,7 @@ export function SendClip() {
   httpRequest.onreadystatechange = function () {
     if (httpRequest.readyState == 4 && httpRequest.status == 200) {
       var json = httpRequest.responseText;
+      GetClip()
       // console.log(json);
     }
   }
@@ -51,8 +52,12 @@ export function GetClip() {
   httpRequest.setRequestHeader("Content-type", "application/json");
   httpRequest.onreadystatechange = function () {
     if (httpRequest.readyState == 4 && httpRequest.status == 200) {
-      var json = httpRequest.responseText;
-      var text = JSON.parse(json)['data'];
+      var json = JSON.parse(httpRequest.responseText);
+      var text = json['data'];
+      var recent_changes_ip = json['ip'];
+      var recent_changes_time = json['time'];
+      var element_clip_info = document.getElementById("clip_info")
+      element_clip_info.innerHTML = `最近修改自 ${recent_changes_ip} ，修改于 ${recent_changes_time}`
       // console.log(text);
       gl_view.dispatch({
         changes: { from: 0, to: gl_view.state.doc.length, insert: text }
